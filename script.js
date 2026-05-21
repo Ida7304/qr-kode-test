@@ -27,7 +27,9 @@ function startScanner(){
 
 
 function onScanSuccess(decodedText) {
-
+    
+        scanner.stop();
+        
     if (scanned === false) {
         scanned = true;
 
@@ -35,7 +37,6 @@ function onScanSuccess(decodedText) {
 
         console.log(decodedText);
 
-        scanner.stop();
     }
 }
 
