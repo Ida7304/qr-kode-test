@@ -20,16 +20,24 @@ function startScanner(){
             qrbox: 250
         },
 
-        onScanSuccess
+        onScanSuccess,
+
+        onScanError
     );
 }
 
 
 function onScanSuccess(decodedText) {
-    alert("QR-kode scannet!");
 
     console.log(decodedText);
 
+    alert("QR-kode scannet!");
+
     scanner.stop();
+}
+
+function onScanError(error){
+
+    console.log(error);
 }
 
