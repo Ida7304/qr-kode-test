@@ -4,6 +4,7 @@
 const startBtn = document.getElementById("start-btn");
 
 let scanner;
+let scanned = false;
 
 startBtn.addEventListener("click", startScanner);
 
@@ -21,19 +22,21 @@ function startScanner(){
         },
 
         onScanSuccess,
-
-        onScanError
     );
 }
 
 
 function onScanSuccess(decodedText) {
 
-    console.log(decodedText);
+    if (scanned === false) {
+        scanned = true;
 
-    alert("QR-kode scannet!");
+        alert("QR-kode scannet!");
 
-    scanner.stop();
+        console.log(decodedText);
+
+        scanner.stop();
+    }
 }
 
 function onScanError(error){
